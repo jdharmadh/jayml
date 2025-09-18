@@ -20,8 +20,11 @@ def t_COMMENT(_):
 
 
 def t_NUMBER(t):
-    r"\d+"
-    t.value = int(t.value)
+    r"\d+(\.\d+)?"
+    if "." in t.value:
+        t.value = float(t.value)
+    else:
+        t.value = int(t.value)
     return t
 
 

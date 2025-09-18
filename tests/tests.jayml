@@ -14,7 +14,7 @@ number_key: 42
 zero: 0
 large_number: 999999999
 single_digit: 7
-#decimal: 3.14                                             <----- FAILING!
+decimal: 3.14
 
 # Arrays with strings
 string_array: [apple, banana, cherry]
