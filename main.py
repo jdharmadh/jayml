@@ -1,7 +1,7 @@
 import ply.lex as lex
 import ply.yacc as yacc
 
-tokens = ('STRING', 'NUMBER', 'COLON', 'COMMA', 'LBRACKET', 'RBRACKET')
+tokens = ('STRING', 'NUMBER', 'COLON', 'COMMA', 'LBRACKET', 'RBRACKET', 'COMMENT', 'NEWLINE')
 
 t_COLON = r':'
 t_COMMA = r','
@@ -9,10 +9,16 @@ t_LBRACKET = r'\['
 t_RBRACKET = r'\]'
 
 t_ignore = ' \t'
+t_ignore_COMMENT = r'(\#|//).*'
 
-def t_newline(t):
+def t_NEWLINE(t):
     r'\n+'
     t.lexer.lineno += len(t.value)
+    return t
+
+def t_COMMENT(t):
+    r'(\#|//).*'
+    pass
 
 def t_NUMBER(t):
     r'\d+'
@@ -31,8 +37,9 @@ def t_error(t):
 lexer = lex.lex()
 
 data = """key1: value1
-key2: [1, 2, 3]
+key2: [1, 2, 3] // This is another "comment"
 key3:       "A string value"
+# This is a comment
 """
 
 lexer.input(data)
