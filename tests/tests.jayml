@@ -21,7 +21,7 @@ string_array: [apple, banana, cherry]
 quoted_string_array: ["apple", "banana", "cherry"]
 mixed_quotes: [apple, "banana", cherry]
 array_with_spaces: ["item one", "item two", "item three"]
-# empty_array: []                                             <----- FAILING!
+empty_array: []
 single_item_array: [lonely]
 
 # Arrays with numbers

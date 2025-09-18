@@ -53,8 +53,12 @@ def p_value(p):
 
 
 def p_array(p):
-    "array : LBRACKET elements RBRACKET"
-    p[0] = p[2]
+    """array : LBRACKET elements RBRACKET
+    | LBRACKET RBRACKET"""
+    if len(p) == 4:
+        p[0] = p[2]
+    else:
+        p[0] = []
 
 
 def p_elements(p):

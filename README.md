@@ -1,6 +1,6 @@
 # JayML
 
-JayML is a simple, human-readable configuration file format with a Python parser. It supports key-value pairs, arrays, numbers, strings, and comments, making it ideal for configuration files, data serialization, and structured text processing.
+JayML is a simple, human-readable configuration file format. It supports key-value pairs, arrays, numbers, strings, and comments, making it ideal for my projects' configs.
 
 ## Installation
 
@@ -58,7 +58,3 @@ The parser returns a list of tuples, where each tuple represents a key-value pai
 ```python
 [('simple_key', 'simple_value'), ('number_key', 42), ('array_key', ['item1', 'item2'])]
 ```
-
-## TODO
-- Support floats
-- Fix empty arrays and array typing
