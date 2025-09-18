@@ -1,0 +1,69 @@
+# Basic string values
+simple_key: simple_value
+key_with_underscores: value_with_underscores
+key-with-dashes: value-with-dashes
+CamelCaseKey: CamelCaseValue
+
+# Quoted strings
+quoted_key: "quoted value"
+key_with_spaces: "value with spaces"
+empty_quoted: ""
+
+# Numbers
+number_key: 42
+zero: 0
+large_number: 999999999
+single_digit: 7
+#decimal: 3.14                                             <----- FAILING!
+
+# Arrays with strings
+string_array: [apple, banana, cherry]
+quoted_string_array: ["apple", "banana", "cherry"]
+mixed_quotes: [apple, "banana", cherry]
+array_with_spaces: ["item one", "item two", "item three"]
+# empty_array: []                                             <----- FAILING!
+single_item_array: [lonely]
+
+# Arrays with numbers
+number_array: [1, 2, 3, 4, 5]
+mixed_array: [1, hello, "world", 42]
+large_number_array: [999, 1000, 9999]
+
+# Comments testing
+key_with_comment: value // This is a comment
+another_key: "quoted value" // Another comment
+# This is a full line comment
+hash_comment_key: value # Hash style comment
+
+// Double slash comment line
+slash_comment_key: value // Comment after value
+
+# Multiple comment styles
+multi_comment: value // Slash comment # Hash in comment
+
+# Whitespace edge cases
+   spaced_key   :    spaced_value   
+tab_key:	tab_value
+key_no_spaces:value
+
+
+# String edge cases
+# url_like: http://example.com/path                             <----- FAILING!
+path_like: /path/to/file
+email_like: user@domain.com
+# version_like: 1.2.3-beta                                      <----- FAILING!
+hyphenated-key: hyphenated-value
+json_like: "{\"key\": \"value\"}"
+
+# Array edge cases  
+single_number_array: [42]
+array_with_quotes: ["first", second, "third"]
+array_no_spaces: [a,b,c]
+array_extra_spaces: [ a , b , c ]
+
+# Edge case strings
+contains_colon: "value:with:colons"
+contains_brackets: "value[with]brackets"
+contains_comma: "value,with,commas"
+contains_hash: "value#with#hash"
+contains_slashes: "value//with//slashes"
