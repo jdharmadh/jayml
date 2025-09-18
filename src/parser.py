@@ -1,44 +1,6 @@
-import sys
+import lexer
 
-import ply.lex as lex
-import ply.yacc as yacc
-
-tokens = ("STRING", "NUMBER", "COLON", "COMMA", "LBRACKET", "RBRACKET", "NEWLINE")
-
-t_COLON = r":"
-t_COMMA = r","
-t_LBRACKET = r"\["
-t_RBRACKET = r"\]"
-
-t_ignore = " \t"
-
-
-def t_NEWLINE(t):
-    r"\n+"
-    t.lexer.lineno += len(t.value)
-    return t
-
-
-def t_COMMENT(_):
-    r"(\#|//).*"
-    pass
-
-
-def t_NUMBER(t):
-    r"\d+"
-    t.value = int(t.value)
-    return t
-
-
-def t_STRING(t):
-    r'"([^\\"]|\\.)*"|[^\s:\[\],"]+'
-    t.value = t.value.strip('"')
-    return t
-
-
-def t_error(t):
-    print("Illegal character '%s'" % t.value[0])
-    t.lexer.skip(1)
+tokens = lexer.tokens
 
 
 def p_statements(p):
@@ -109,16 +71,3 @@ def p_error(p):
         print("Syntax error at '%s'" % p.value)
     else:
         print("Syntax error at EOF")
-
-
-lexer = lex.lex()
-parser = yacc.yacc()
-if len(sys.argv) != 2:
-    print("Usage: python main.py <filename>")
-    sys.exit(1)
-
-filename = sys.argv[1]
-with open(filename, "r") as file:
-    data = file.read()
-result = parser.parse(data)
-print(result)

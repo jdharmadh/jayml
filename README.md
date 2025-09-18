@@ -12,10 +12,20 @@ pip install ply
 
 ## Usage
 
-Parse a JayML file using the command line:
+Parse data from a JayML file:
 
+```python
+result: Dict = jayml.from_file("myfile.jayml")
+```
+
+Parse data from a string:
+```python
+result: Dict = jayml.from_string("key: value\n key2: value2")
+```
+
+Print from the command line:
 ```bash
-python main.py <filename.jayml>
+python jayml.py myfile.jayml
 ```
 
 ## Syntax Examples
@@ -50,7 +60,5 @@ The parser returns a list of tuples, where each tuple represents a key-value pai
 ```
 
 ## TODO
-- Parse into actual objects
-- Removed mixed-type arrays
 - Support floats
-- Fix empty arrays
+- Fix empty arrays and array typing
